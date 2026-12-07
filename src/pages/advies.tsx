@@ -107,7 +107,9 @@ export default function AdvicePage() {
         return setError(
           res.status === 400
             ? "Een van uw antwoorden klopt niet. Controleer uw antwoorden."
-            : "Er ging iets mis. Probeer het opnieuw.",
+            : res.status === 429
+              ? "U heeft veel offertes aangevraagd. Probeer het over een uur opnieuw."
+              : "Er ging iets mis. Probeer het opnieuw.",
         );
       }
       const quote: { id: string } = await res.json();

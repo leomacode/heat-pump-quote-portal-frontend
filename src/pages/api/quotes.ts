@@ -10,7 +10,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const upstream = await fetch(`${process.env.BACKEND_URL}/api/quotes/`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        // Django rate-limits per visitor IP (NUM_PROXIES=1 takes the last entry).
+        // The socket address can't be spoofed by the client.
+        // ponytail: if Next ever sits behind a reverse proxy, use that proxy's client-IP header here.
+        "X-Forwarded-For": req.socket.remoteAddress ?? "",
+      },
       // Don't let a hanging Django keep the visitor on "Bezig…" forever: abort → 502 below.
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({

@@ -8,7 +8,6 @@ import { euro } from "@/lib/format";
 type Product = { slug: string; name: string; fromPriceEur: number };
 
 export const getStaticProps = (async () => {
-  console.log("getStaticProps ran"); // shows in the TERMINAL, not the browser
   const products: Product[] = [
     { slug: "hybride", name: "Hybride warmtepomp (demo)", fromPriceEur: 4500 },
     {
