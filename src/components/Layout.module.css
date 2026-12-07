@@ -1,0 +1,116 @@
+/* Off-screen until focused: first Tab on any page reveals it. */
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-900);
+  color: var(--color-surface);
+  transform: translateY(-200%);
+}
+.skipLink:focus {
+  transform: none;
+  color: var(--color-surface);
+}
+
+.inner {
+  max-width: var(--width-content);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* Header: white bar with a hairline, so content (not chrome) gets attention. */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.header .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  min-height: 4rem;
+  padding-block: var(--space-3);
+}
+
+.logo {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--color-brand-900);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.logo span {
+  color: var(--color-brand-700);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-6);
+}
+.nav a {
+  padding-block: var(--space-1);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.nav a:hover {
+  color: var(--color-brand-900);
+}
+/* Active page: colour + underline (not colour alone). */
+.nav a[aria-current="page"] {
+  color: var(--color-brand-900);
+  border-bottom-color: var(--color-brand-700);
+}
+
+.cta {
+  margin-left: auto;
+}
+
+/* Small screens: logo + CTA on the first row, nav on its own row below. */
+@media (max-width: 640px) {
+  .nav {
+    order: 3;
+    width: 100%;
+    gap: var(--space-4);
+  }
+  /* Logo + CTA don't fit one row at 360px, and every page already has its own
+     primary action in view, so the header CTA is dropped instead of wrapping. */
+  .cta {
+    display: none;
+  }
+}
+
+.footer {
+  margin-top: var(--space-16);
+  padding-block: var(--space-8);
+  background: var(--color-brand-900);
+  color: var(--color-brand-50);
+  font-size: var(--text-sm);
+}
+.footer .inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.footer p {
+  margin: 0;
+}
+.footerNav {
+  display: flex;
+  gap: var(--space-6);
+}
+.footerNav a,
+.footerNav a:hover {
+  color: var(--color-surface);
+}
+/* Dark ring is invisible on dark green: switch it to white here. */
+.footer a:focus-visible {
+  outline-color: var(--color-surface);
+  box-shadow: none;
+}

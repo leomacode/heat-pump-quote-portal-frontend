@@ -1,127 +1,310 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
 :root {
-  --green: #1f7a4d;
-  --green-dark: #165c3a;
-  --text: #1c1c1c;
-  --muted: #5f6b66;
-  --border: #d6ddd9;
-  --bg: #f6f8f7;
-  --error: #b42318;
-  --radius: 10px;
+  /* Colour — one green family + green-tinted neutrals.
+     Contrast on white: brand-700 5.3:1, text 15.9:1, text-muted 6.4:1 (all AA). */
+  --color-brand-900: #0f3d27;
+  --color-brand-800: #165c3a;
+  --color-brand-700: #1f7a4d;
+  --color-brand-50: #eef6f1;
+
+  --color-text: #1a2420;
+  --color-text-muted: #55625c;
+  --color-border: #d6ddd9;
+  --color-bg: #f6f8f7;
+  --color-surface: #ffffff;
+
+  --color-error: #b42318;
+  --color-error-bg: #fef3f2;
+  --color-notice: #7a4b00;
+  --color-notice-bg: #fff4d6;
+  --color-focus: #0f3d27;
+
+  /* Typography — ~1.25 ratio, only the hero is fluid */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-hero: clamp(2rem, 1.25rem + 3.5vw, 3.25rem);
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+
+  /* Spacing — 4px base: --space-N = N × 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shape & depth — shadows tinted with brand green, not black */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(15 61 39 / 0.06);
+  --shadow-md: 0 4px 16px rgb(15 61 39 / 0.08);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Layout */
+  --width-content: 1080px;
+  --width-form: 640px;
 }
 
-* {
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Sticky footer: on short pages (e.g. /advies) main grows, pushing the footer to the bottom. */
+#__next {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-  max-width: 640px;
-  margin: 3rem auto;
-  padding: 2rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  flex: 1;
+  width: 100%;
+  max-width: var(--width-content);
+  margin-inline: auto;
+  padding: var(--space-12) var(--space-4) 0;
 }
 
+/* Elements focused by script (main via skip link, step headings) aren't controls:
+   no ring needed, the screen reader announcement is the point. */
+[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-4);
+  line-height: var(--leading-tight);
+  color: var(--color-brand-900);
+}
 h1 {
-  margin-top: 0;
-  font-size: 1.75rem;
+  font-size: var(--text-2xl);
 }
+h2 {
+  font-size: var(--text-xl);
+}
+h3 {
+  font-size: var(--text-lg);
+}
+
 p {
-  color: var(--muted);
+  margin: 0 0 var(--space-4);
 }
+
 a {
-  color: var(--green);
+  color: var(--color-brand-700);
   font-weight: 600;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--color-brand-800);
 }
 
-ul {
-  padding-left: 1.2rem;
+/* One focus style everywhere: dark ring + white gap, visible on light and green backgrounds. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-surface);
 }
 
+/* ==========================================================================
+   Forms
+   ========================================================================== */
 form {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-6);
 }
 
 fieldset {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem;
+  border: 0;
+  padding: 0;
   margin: 0;
 }
 legend {
   font-weight: 600;
-  padding: 0 0.25rem;
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
 }
 
 label {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space-2);
   font-weight: 500;
 }
-fieldset label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0;
-  font-weight: 400;
+
+input[type="text"] {
+  width: 100%;
+  max-width: 16rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+input[type="text"]:hover {
+  border-color: var(--color-text-muted);
+}
+input[aria-invalid="true"] {
+  border-color: var(--color-error);
 }
 
-input[type="number"] {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 1rem;
-}
 input[type="radio"] {
-  accent-color: var(--green);
+  accent-color: var(--color-brand-700);
   width: 1.1rem;
   height: 1.1rem;
 }
 
-button {
-  padding: 0.7rem 1.25rem;
-  border: none;
-  border-radius: 8px;
-  background: var(--green);
-  color: #fff;
-  font-size: 1rem;
+[role="alert"] {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-error);
+  background: var(--color-error-bg);
   font-weight: 600;
-  cursor: pointer;
 }
-button:hover {
-  background: var(--green-dark);
+
+/* ==========================================================================
+   Buttons — <button> is primary by default; .btn makes a link look the same.
+   ========================================================================== */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px; /* comfortable touch target */
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-700);
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+button:hover,
+.btn:hover {
+  background: var(--color-brand-800);
+  color: var(--color-surface);
+}
+button:active,
+.btn:active {
+  transform: translateY(1px);
 }
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
-button[type="button"] {
+
+.btn-secondary {
   background: transparent;
-  color: var(--green);
-  border: 1px solid var(--green);
+  color: var(--color-brand-700);
+  border-color: currentColor;
+}
+.btn-secondary:hover {
+  background: var(--color-brand-50);
+  color: var(--color-brand-800);
 }
 
-:focus-visible {
-  outline: 3px solid #f2b705;
-  outline-offset: 2px;
+.btn-lg {
+  min-height: 52px;
+  padding-inline: var(--space-8);
+  font-size: var(--text-lg);
 }
 
-[role="alert"] {
-  color: var(--error);
+/* ==========================================================================
+   Small shared pieces
+   ========================================================================== */
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* Small uppercase label above a heading: gives context without competing with it. */
+.eyebrow {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand-700);
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
   font-weight: 600;
-  margin: 0;
+  background: var(--color-brand-50);
+  color: var(--color-brand-900);
+}
+.badge-notice {
+  background: var(--color-notice-bg);
+  color: var(--color-notice);
+}
+
+/* 404 / 500: centred message with one primary action. */
+.message-page {
+  max-width: var(--width-form);
+  margin-inline: auto;
+  padding-block: var(--space-12) var(--space-16);
+  text-align: center;
+}
+/* Filled = what we recommend, outline = the way out. Same height, so they align. */
+.message-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* ==========================================================================
+   Motion — honour the OS "reduce motion" setting
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,165 +1,129 @@
-.page {
-  --gray-rgb: 0, 0, 0;
-  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
-  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-
-  display: grid;
-  grid-template-rows: 20px 1fr 20px;
-  align-items: center;
-  justify-items: center;
-  min-height: 100svh;
-  padding: 80px;
-  gap: 64px;
-  font-family: var(--font-geist-sans);
+/* Hero: big type + lots of air = one message, one action. */
+.hero {
+  max-width: 44rem;
+  padding-block: var(--space-8) var(--space-12);
+}
+.heroTitle {
+  font-size: var(--text-hero);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-6);
+}
+.lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  max-width: 36rem; /* ~65 characters: comfortable line length */
+  margin-bottom: var(--space-8);
+}
+.reassurance {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  .page {
-    --gray-rgb: 255, 255, 255;
-    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
-    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-  }
-}
-
-.main {
+/* Returning visitor: quiet card, a link (not a button) so it doesn't fight the hero CTA. */
+.lastQuote {
   display: flex;
-  flex-direction: column;
-  gap: 32px;
-  grid-row-start: 2;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border-left: 4px solid var(--color-brand-700);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-50);
 }
-
-.main ol {
-  font-family: var(--font-geist-mono);
-  padding-left: 0;
+.lastQuote p {
   margin: 0;
-  font-size: 14px;
-  line-height: 24px;
-  letter-spacing: -0.01em;
-  list-style-position: inside;
 }
 
-.main li:not(:last-of-type) {
-  margin-bottom: 8px;
+.section {
+  padding-top: var(--space-16);
+  scroll-margin-top: var(--space-4); /* anchor jump doesn't glue heading to the top edge */
 }
 
-.main code {
-  font-family: inherit;
-  background: var(--gray-alpha-100);
-  padding: 2px 4px;
-  border-radius: 4px;
-  font-weight: 600;
+/* How it works: numbered via CSS counter, so the <ol> stays a real ordered list. */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-8);
+}
+.steps li {
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+  font-weight: 700;
+}
+.steps h3 {
+  margin-bottom: var(--space-2);
+}
+.steps p {
+  margin: 0;
 }
 
-.ctas {
-  display: flex;
-  gap: 16px;
+.products {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-6);
+}
+.product {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.price {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-brand-900);
+}
+.price span {
+  font-size: var(--text-base);
+  font-weight: 400;
 }
 
-.ctas a {
-  appearance: none;
-  border-radius: 128px;
-  height: 48px;
-  padding: 0 20px;
-  border: none;
-  border: 1px solid transparent;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  line-height: 20px;
-  font-weight: 500;
+/* Closing CTA: dark green block to mark "end of page, here is your next step". */
+.ctaBand {
+  margin-top: var(--space-16);
+  padding: var(--space-12) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-brand-900);
+  color: var(--color-brand-50);
+  text-align: center;
 }
-
-a.primary {
-  background: var(--foreground);
-  color: var(--background);
-  gap: 8px;
+.ctaBand h2 {
+  color: var(--color-surface);
 }
-
-a.secondary {
-  border-color: var(--gray-alpha-200);
-  min-width: 180px;
+.ctaBand p {
+  margin-bottom: var(--space-6);
 }
-
-.footer {
-  grid-row-start: 3;
-  display: flex;
-  gap: 24px;
+/* Inverted button on dark background (white text on brand-900 would disappear). */
+.ctaBand :global(.btn) {
+  background: var(--color-surface);
+  color: var(--color-brand-900);
 }
-
-.footer a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.ctaBand :global(.btn:hover) {
+  background: var(--color-brand-50);
+  color: var(--color-brand-900);
 }
-
-.footer img {
-  flex-shrink: 0;
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-
-  .footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-}
-
-@media (max-width: 600px) {
-  .page {
-    padding: 32px;
-    padding-bottom: 80px;
-  }
-
-  .main {
-    align-items: center;
-  }
-
-  .main ol {
-    text-align: center;
-  }
-
-  .ctas {
-    flex-direction: column;
-  }
-
-  .ctas a {
-    font-size: 14px;
-    height: 40px;
-    padding: 0 16px;
-  }
-
-  a.secondary {
-    min-width: auto;
-  }
-
-  .footer {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+/* Dark ring is invisible on dark green: switch it to white here. */
+.ctaBand :global(.btn:focus-visible) {
+  outline-color: var(--color-surface);
 }
