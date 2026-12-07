@@ -14,7 +14,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         "Content-Type": "application/json",
         // Django rate-limits per visitor IP (NUM_PROXIES=1 takes the last entry).
         // The socket address can't be spoofed by the client.
-        // ponytail: if Next ever sits behind a reverse proxy, use that proxy's client-IP header here.
+        // If Next ever sits behind a reverse proxy, use that proxy's client-IP header here.
         "X-Forwarded-For": req.socket.remoteAddress ?? "",
       },
       // Don't let a hanging Django keep the visitor on "Bezig…" forever: abort → 502 below.

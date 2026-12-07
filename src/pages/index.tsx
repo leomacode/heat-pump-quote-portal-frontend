@@ -9,11 +9,11 @@ type Product = { slug: string; name: string; fromPriceEur: number };
 
 export const getStaticProps = (async () => {
   const products: Product[] = [
-    { slug: "hybride", name: "Hybride warmtepomp (demo)", fromPriceEur: 4500 },
+    { slug: "hybride", name: "Hybride warmtepomp (demo)", fromPriceEur: 6000 },
     {
       slug: "all-electric",
       name: "All-electric warmtepomp (demo)",
-      fromPriceEur: 9000,
+      fromPriceEur: 9500,
     },
   ];
   return {
@@ -24,7 +24,7 @@ export const getStaticProps = (async () => {
 
 const STEPS = [
   { title: "Vertel over uw woning", text: "Woningtype, oppervlakte en gasverbruik. Drie vragen, meer niet." },
-  { title: "Zie direct uw indicatie", text: "U krijgt meteen een passende warmtepomp en een geschatte prijs." },
+  { title: "Zie direct uw indicatie", text: "U ziet meteen een geschatte prijs voor uw woning." },
   { title: "Plan een gesprek", text: "Wilt u verder? Een adviseur kijkt met u mee. Vrijblijvend." },
 ];
 
@@ -48,7 +48,7 @@ export default function Home({
         <title>Warmtepomp advies voor uw huis | WarmtepompDemo</title>
         <meta
           name="description"
-          content="Beantwoord drie vragen en zie direct welke warmtepomp bij uw woning past. Demo met fictieve prijzen."
+          content="Beantwoord drie vragen en zie direct wat een warmtepomp voor uw woning ongeveer kost. Demo met fictieve prijzen."
         />
       </Head>
 
@@ -56,8 +56,8 @@ export default function Home({
         <p className="eyebrow">Gratis warmtepomp-advies</p>
         <h1 className={styles.heroTitle}>Is een warmtepomp iets voor uw huis?</h1>
         <p className={styles.lead}>
-          Beantwoord drie korte vragen en zie direct welke warmtepomp bij uw woning past en wat
-          die ongeveer kost.
+          Beantwoord drie korte vragen en zie direct wat een warmtepomp voor uw woning ongeveer
+          kost.
         </p>
         <Link href="/advies" className="btn btn-lg">
           Start gratis advies
@@ -101,7 +101,7 @@ export default function Home({
 
       <section className={styles.ctaBand}>
         <h2>Benieuwd wat het voor uw huis betekent?</h2>
-        <p>Ontdek in 2 minuten welke warmtepomp past.</p>
+        <p>Ontdek in 2 minuten wat een warmtepomp voor uw huis kost.</p>
         <Link href="/advies" className="btn btn-lg">
           Start gratis advies
         </Link>
